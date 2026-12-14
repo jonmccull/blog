@@ -8,6 +8,7 @@ import photo202611062 from '@/public/images/photos/photo-2026-11-06-2.webp'
 import photo202611063 from '@/public/images/photos/photo-2026-11-06-3.webp'
 import photo20261104 from '@/public/images/photos/photo-2026-11-04.webp'
 import photo20261204 from '@/public/images/photos/photo-2026-12-04.webp'
+import photo20261214 from '@/public/images/photos/photo-2026-12-14.webp'
 
 // The Photos page shows this list, in this order (newest first, by hand). Each image is a static
 // import from public/images/photos/, so its width and height are known at build time and a missing
@@ -29,6 +30,12 @@ export type Photo = {
 }
 
 export const photos: Photo[] = [
+  {
+    image: photo20261214,
+    alt: 'Looking up at a cream-painted wooden building with three tall arched windows of diamond-patterned leaded glass, lit by warm low sun under a blue sky with thin clouds.',
+    camera: '',
+    location: 'test',
+  },
   {
     image: photo20261204,
     alt: 'Black and white view of the Oslo Opera House, its sloping white roof and glass walls crowded with tiny figures, as strong sunbeams cut across the foreground in hazy light.',
