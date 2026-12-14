@@ -10,6 +10,7 @@ import photo20261104 from '@/public/images/photos/photo-2026-11-04.webp'
 import photo20261204 from '@/public/images/photos/photo-2026-12-04.webp'
 import photo20261206 from '@/public/images/photos/photo-2026-12-06.webp'
 import photo20261113 from '@/public/images/photos/photo-2026-11-13.webp'
+import photo202612042 from '@/public/images/photos/photo-2026-12-04-2.webp'
 import photo20261029 from '@/public/images/photos/photo-2026-10-29.webp'
 
 // The Photos page shows this list, in this order (newest first, by hand). Each image is a static
@@ -32,6 +33,14 @@ export type Photo = {
 }
 
 export const photos: Photo[] = [
+  {
+    image: photo202612042,
+    alt: 'Black and white photo of a twisting wooden sculpture made of fanned slats, casting hard shadows on a waterfront plaza. Three people walk past in the background, with a stone fortress wall and spire behind.',
+    camera: 'Fujifilm X100VI',
+    settings: '23mm · f/4 · 1/1000 s · ISO 500',
+    location: 'Oslo, Norway',
+    date: '2026-12-04',
+  },
   {
     image: photo20261029,
     alt: 'Close-up of a young blonde child peering over the edge of a dark table, chin resting on small fingers curled over the edge. Warm amber light fills the dim, blurred room behind.',
