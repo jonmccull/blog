@@ -1,6 +1,6 @@
 # Add to Photos: the iOS shortcut
 
-Adds photos to the Photos page from a phone. Share one or more pictures from the Photos app to
+Adds photos to the Photos page from a phone or a Mac. Share one or more pictures from the Photos app to
 **Add to Photos** (or run it and pick them), answer one question (where they were taken, or leave
 it empty) and a pull request appears a couple of minutes later with each photo resized, its camera,
 exposure and date read from the EXIF, the location filled in and the `alt` text drafted by Claude
@@ -22,9 +22,28 @@ release is kept so nothing is lost; the run summary names it.
 2. **The shortcut.** Open [`Add to Photos.shortcut`](Add%20to%20Photos.shortcut) on the phone (from
    github.com it downloads; open it from Files, or AirDrop it from a Mac). Shortcuts asks to add it;
    it is signed for anyone.
-3. **Paste the token** into the first Text action, replacing `PASTE-GITHUB-TOKEN-HERE`. Nothing
-   else needs changing.
+3. **Paste the token** when the import asks for it. (Shortcuts imported before 2026-12-15 had no
+   question: there it goes into the first Text action, replacing `PASTE-GITHUB-TOKEN-HERE`.)
 4. **Show in Share Sheet** is on already; the shortcut accepts images.
+
+The same file installs on a Mac. Remove an older copy first, or the import names this one
+"Add to Photos 2".
+
+## On a Mac
+
+Photos on the Mac hands a shortcut the image for some photos and only a `file://` link for others.
+The link points to a temporary export inside Photos' own container, which a shortcut may not read:
+Get Images from Input returns nothing, Get Details of Files sees the 4 KB link, and Get Contents of
+URL fails with "operation not permitted" (probed 2026-12-14). An image-only shortcut receives
+nothing for those photos; three runs from the Mac's Share menu that day each made an empty draft
+release and a failed workflow run, while another photo shared the same way went through. So when no
+image arrives, the shortcut opens the photo picker instead:
+
+- **Share → Add to Photos in Photos** goes straight through for photos Photos hands over as images.
+  For the rest it opens the picker; pick the photos again there.
+- **Run it from the menu bar or the Shortcuts app** and pick the photos, to skip the Share menu.
+- **Files work too:** drag photos out of Photos into a folder, then share the files from Finder.
+  They arrive as images, so there is no picker.
 
 The workflow needs "Allow GitHub Actions to create and approve pull requests" switched on under
 Settings → Actions → General, as for the folder route. Without it the run fails at the pull
@@ -44,7 +63,10 @@ out.shortcut`, then `shortcuts sign --mode anyone --input out.shortcut --output 
 Photos.shortcut"` on a Mac). Rebuilding it from the script is the way to change it; this list is
 for reading it in the Shortcuts app.
 
-1. Comment, then **Text** holding the token → variable `Token`.
+1. Comment, then **Text** holding the token → variable `Token`. The import question fills it.
+   Then **If** the shortcut input has no value: **Select Photos** (multiple) → variable `Photos`;
+   otherwise the input → `Photos`. **If** `Photos` still has no value: a notification, then
+   **Stop This Shortcut**. Nothing is created on GitHub.
 2. **Ask for Input**: "Where were these taken?" → variable `Location` (may be empty).
 3. **Count** the shared photos, for the notification.
 4. **Format Date** on the Current Date variable, `yyyyMMdd-HHmmss`, to name the release.
@@ -58,7 +80,10 @@ for reading it in the Shortcuts app.
    and the photo's place in it, because a photo shared from the Photos app carries no file name
    (the first real run uploaded `default.jpg`); rename on the pull request if you want the camera's.
    HEIC photos become JPEG here; camera JPEGs are re-encoded once, then resized to 3000px by the
-   workflow anyway.
+   workflow anyway. Then **Get Dictionary Value** `browser_download_url` from the response: **If** it
+   has no value, the upload failed (Get Contents of URL does not stop on an HTTP error), so a
+   notification quotes GitHub's answer and the shortcut stops before step 8. The draft release is
+   left with whatever did upload.
 8. **Get Contents of URL** `POST https://api.github.com/repos/jonmccull/blog/dispatches` with
    `event_type: photos` and `client_payload: { release_id, location }`.
 9. **Show Notification**: "Sent N to jonm.cc. A pull request opens in a couple of minutes."
@@ -69,7 +94,11 @@ and `X-GitHub-Api-Version: 2022-11-28`.
 ## When something goes wrong
 
 - **The shortcut stops with an HTTP error** at step 5: the token is wrong, expired, or lacks
-  Contents write. At step 7: the upload itself failed; try again on Wi-Fi.
+  Contents write.
+- **"Photo N did not upload"**: the upload failed and nothing was sent. Try again on Wi-Fi. The
+  draft release it made is under Releases → Drafts; delete it, or run the workflow by hand with
+  its id as below.
+- **"No photos arrived"**: nothing was shared and nothing was picked. On a Mac, see above.
 - **No pull request after five minutes**: open Actions → photos. A run that failed at "Open a pull
   request" has kept the release (Releases → Drafts). Fix the cause, then run the workflow by hand:
   Actions → photos → Run workflow, with the `release_id` from the run summary and the location.
