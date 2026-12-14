@@ -11,6 +11,7 @@ import photo20261204 from '@/public/images/photos/photo-2026-12-04.webp'
 import photo20261206 from '@/public/images/photos/photo-2026-12-06.webp'
 import photo20261113 from '@/public/images/photos/photo-2026-11-13.webp'
 import photo202612042 from '@/public/images/photos/photo-2026-12-04-2.webp'
+import photo20261029 from '@/public/images/photos/photo-2026-10-29.webp'
 
 // The Photos page shows this list, in this order (newest first, by hand). Each image is a static
 // import from public/images/photos/, so its width and height are known at build time and a missing
@@ -39,6 +40,14 @@ export const photos: Photo[] = [
     settings: '23mm · f/4 · 1/1000 s · ISO 500',
     location: 'Oslo, Norway',
     date: '2026-12-04',
+  },
+  {
+    image: photo20261029,
+    alt: 'Close-up of a young blonde child peering over the edge of a dark table, chin resting on small fingers curled over the edge. Warm amber light fills the dim, blurred room behind.',
+    camera: 'Fujifilm X100VI',
+    settings: '23mm · f/4 · 1/34 s · ISO 800',
+    location: 'Haugesund, Norway',
+    date: '2026-10-29',
   },
   {
     image: photo20261113,
