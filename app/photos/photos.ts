@@ -9,6 +9,7 @@ import photo202611063 from '@/public/images/photos/photo-2026-11-06-3.webp'
 import photo20261104 from '@/public/images/photos/photo-2026-11-04.webp'
 import photo20261204 from '@/public/images/photos/photo-2026-12-04.webp'
 import photo20261206 from '@/public/images/photos/photo-2026-12-06.webp'
+import photo20261113 from '@/public/images/photos/photo-2026-11-13.webp'
 
 // The Photos page shows this list, in this order (newest first, by hand). Each image is a static
 // import from public/images/photos/, so its width and height are known at build time and a missing
@@ -30,6 +31,14 @@ export type Photo = {
 }
 
 export const photos: Photo[] = [
+  {
+    image: photo20261113,
+    alt: 'A woman in a knit beanie, cream scarf and dark olive waxed coat stands at a street corner, hands in her pockets, gazing off to the side in warm, muted autumn light.',
+    camera: 'Fujifilm X100VI',
+    settings: '23mm · f/5.6 · 1/420 s · ISO 500',
+    location: 'Gdansk, Poland',
+    date: '2026-11-13',
+  },
   {
     image: photo20261206,
     alt: 'A person in a black puffer jacket pulls its collar up over their head, hiding their face completely. Behind them, warm low sun lights a red brick wall and concrete steps.',
