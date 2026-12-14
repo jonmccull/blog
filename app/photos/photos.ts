@@ -8,6 +8,7 @@ import photo202611062 from '@/public/images/photos/photo-2026-11-06-2.webp'
 import photo202611063 from '@/public/images/photos/photo-2026-11-06-3.webp'
 import photo20261104 from '@/public/images/photos/photo-2026-11-04.webp'
 import photo20261204 from '@/public/images/photos/photo-2026-12-04.webp'
+import photo20261206 from '@/public/images/photos/photo-2026-12-06.webp'
 
 // The Photos page shows this list, in this order (newest first, by hand). Each image is a static
 // import from public/images/photos/, so its width and height are known at build time and a missing
@@ -29,6 +30,14 @@ export type Photo = {
 }
 
 export const photos: Photo[] = [
+  {
+    image: photo20261206,
+    alt: 'A person in a black puffer jacket pulls its collar up over their head, hiding their face completely. Behind them, warm low sun lights a red brick wall and concrete steps.',
+    camera: 'Fujifilm X100VI',
+    settings: '23mm · f/4 · 1/500 s · ISO 640',
+    location: 'Haugesund, Norway',
+    date: '2026-12-06',
+  },
   {
     image: photo20261204,
     alt: 'Black and white view of the Oslo Opera House, its sloping white roof and glass walls crowded with tiny figures, as strong sunbeams cut across the foreground in hazy light.',
